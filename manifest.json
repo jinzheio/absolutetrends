@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "AbsoluteTrends",
+  "version": "0.1.0",
+  "description": "Adds a Google Trends comparison card to the top of Google search results.",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.google.com/*",
+    "https://www.google.co.uk/*",
+    "https://www.google.ca/*",
+    "https://www.google.com.hk/*",
+    "https://www.google.com.sg/*",
+    "https://www.google.co.jp/*",
+    "https://www.google.de/*",
+    "https://www.google.fr/*",
+    "https://trends.google.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.google.com/search*",
+        "https://www.google.co.uk/search*",
+        "https://www.google.ca/search*",
+        "https://www.google.com.hk/search*",
+        "https://www.google.com.sg/search*",
+        "https://www.google.co.jp/search*",
+        "https://www.google.de/search*",
+        "https://www.google.fr/search*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
